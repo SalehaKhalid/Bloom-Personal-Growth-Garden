@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Growth Garden</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  </head>
+  <body>
+    <div class="account-overlay" id="accountOverlay">
+    <div class="account-modal">
+      <button class="close-account" id="closeAccount">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="account-left">
+        <div class="account-logo">
+          <i class="fa-solid fa-seedling"></i>
+          <span>Bloom</span>
+        </div>
+        <div class="account-message">
+          <h2>Grow with Bloom</h2>
+          <p>Small steps today, big dreams tomorrow. Start your personal growth journey with us.</p>
+        </div>
+        <div class="account-flower">
+          <img src="sidebar.png" alt="Bloom flowers">
+        </div>
+      </div>
+      <div class="account-right">
+        <form id="signupForm" class="account-form">
+          <h2>Create Account</h2>
+          <p class="form-subtitle"> Create your personal Bloom account.</p>
+          <input type="text" id="signupName" placeholder="Full Name" required>
+          <input type="email" id="signupEmail" placeholder="Email Address" required>
+          <input type="password" id="signupPassword" placeholder="Password" required>
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+          <button type="submit" class="account-submit">Create Account</button>
+          <p class="form-switch">
+            Already have an account?
+            <button type="button" id="showLogin">Log in</button>
+          </p>
+        </form>
+        <form id="loginForm" class="account-form">
+          <h2>Welcome Back!</h2>
+          <p class="form-subtitle">Continue growing with Bloom.</p>
+          <input type="email" id="loginEmail" placeholder="Email Address" required>
+          <input type="password" id="loginPassword" placeholder="Password" required>
+          <button type="submit" class="account-submit">Sign In</button>
+          <p class="form-switch">
+            Don't have an account?
+            <button type="button" id="showSignup">
+              Create Account
+            </button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+    <div class="main">
+      <div class="sidebar">
+        <div class="sidetop">
+          <a href="#dashboard" class="logo"><i class="fa-solid fa-seedling"></i></a>
+          <a href="#dashboard" class="logo-name">Bloom</a>
+        </div>
+        <p class="logo-subtitle">My Personal Growth Garden</p>
+        <ul class="nav-links">
+          <li><a href="#dashboard" class="active"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+          <li><a href="#goals"><i class="fa-solid fa-bullseye"></i>Goals & Habits</a></li>
+          <li><a href="#mygarden"><i class="fa-solid fa-leaf"></i>My Garden</a></li>
+          <li><a href="#moodjournal"><i class="fa-solid fa-heart"></i>Mood Journal</a></li>
+          <li><a href="#reports"><i class="fa-solid fa-chart-simple"></i>Progress & Reports</a></li>
+          <li><a href="#settings"><i class="fa-solid fa-gear"></i>Settings</a></li>
+        </ul>
+        <div class="bottom">
+          <div>
+            <p>Small steps<br> today,<br> big dreams<br> tomorrow...<br>🤍</p>
+          </div>
+          <div class="sidebar-flowers">
+            <img src="sidebar.png" alt="flower">
+          </div>
+        </div>
+      </div>
+      <div class="main-content">
+        <header class="top-header">
+          <div class="header-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" placeholder="Search anything...">
+          </div>
+          <div class="header-actions">
+            <button type="button" class="theme-toggle">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+            <button type="button" class="profile-btn" id="profileBtn">
+              <i class="fa-regular fa-user"></i>
+              My Profile
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="profile-info">
+                <i class="fa-regular fa-user"></i>
+                <div>
+                  <h4 id="profileName">My Profile</h4>
+                  <p id="profileEmail">Your Account</p>
+                </div>
+              </div>
+              <hr>
+              <a href="#" class="dropdown-item">
+                <i class="fa-regular fa-user"></i>My Account
+              </a>
+              <a href="#" class="dropdown-item">
+                <i class="fa-solid fa-gear"></i>Account Settings
+              </a>
+              <button type="button" class="dropdown-logout" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>Logout
+              </button>
+            </div>
+          </div>
+        </header>
+        <div class="dashboard-layout">
+        <section class="main-dashboard">
+          <div class="welcome-banner reveal-up">
+            <div class="welcome-text">
+              <h1>Good Morning <span id="loggedInUser"></span>! 🌸</h1>
+              <p>Keep going! Every small step you take helps your garden grow.</p>
+            </div>
+            <div class="cards">
+              <div class="card reveal-up">
+                <i class="fa-solid fa-circle-check"></i>
+                <p class="card-value" id="tasksCompleted">0/0</p>
+                <p>Tasks Completed</p>
+              </div>
+              <div class="card reveal-up">
+                <p>🎯</p>
+                <p class="card-value" id="activeGoals">0/0</p>
+                <p>Active Goals</p>
+              </div>
+              <div class="card reveal-up">
+                <p>🔥</p>
+                <p class="card-value" id="currentStreak">0 Days</p>
+                <p>Current Streak</p>
+              </div>
+              <div class="card reveal-up">
+                <p class="card-emoji" id="moodEmoji">😊</p> 
+                <p class="card-value" id="todayMood">Happy</p>
+                <p>Today's Mood</p>
+              </div>
+            </div>
+         </div>
+         <div class="tasks-habits">
+           <div class="task-card reveal-left">
+              <div class="section-heading">
+                <h2> <i class="fa-solid fa-clipboard-check"></i> Today's Tasks</h2>
+                <button type="button"><i class="fa-solid fa-plus"></i>Add Task</button>
+              </div>
+              <div class="add-task-form" id="addTaskForm">
+                <input type="text" id="newTaskInput" placeholder="Enter a new task...">
+                <button id="saveTaskBtn" type="button">
+                  <i class="fa-solid fa-plus"></i> Add
+                </button>
+              </div>
+              <div class="task-list">
+                <label class="task-item">
+                  <input type="checkbox"><i class="fa-solid fa-book-open task-icon"></i>
+                  <span>Read a book for 20 minutes</span>
+                  <i class="fa-regular fa-trash-can delete-icon"></i>
+                </label>
+                <label class="task-item">
+                  <input type="checkbox"><i class="fa-solid fa-droplet task-icon"></i>
+                  <span>Drink 8 glasses of water</span>
+                  <i class="fa-regular fa-trash-can delete-icon"></i>
+                </label>
+                <label class="task-item">
+                  <input type="checkbox"><i class="fa-solid fa-person-walking task-icon"></i>
+                  <span>Go for a short walk</span>
+                  <i class="fa-regular fa-trash-can delete-icon"></i>
+                </label>
+                <label class="task-item">
+                  <input type="checkbox"><i class="fa-solid fa-code task-icon"></i>
+                  <span>Exercise for 30 minutes</span>
+                  <i class="fa-regular fa-trash-can delete-icon"></i>
+                </label>
+                <label class="task-item">
+                  <input type="checkbox"><i class="fa-solid fa-bowl-food task-icon"></i>
+                  <span>Eat healthy home-cooked meals</span>
+                  <i class="fa-regular fa-trash-can delete-icon"></i>
+                </label>
+                <label class="task-item">
+                  <input type="checkbox"><i class="fa-solid fa-mobile-screen task-icon"></i>
+                  <span>Limit screen time to 2 hours</span>
+                  <i class="fa-regular fa-trash-can delete-icon"></i>
+                </label>
+              </div>
+            </div>
+            <div class="habit-card reveal-right">
+              <div class="section-heading">
+                <h2><i class="fa-solid fa-seedling"></i>Today's Habits</h2>
+                <div class="habit-actions">
+                  <div class="habit-count">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span id="habitsCompleted">0/6</span>
+                  </div>
+                  <button type="button" id="addHabitBtn">
+                    <i class="fa-solid fa-plus"></i>Add Habit
+                  </button>
+                </div>
+              </div>
+              <div class="add-habit-form" id="addHabitForm">
+                <input type="text"id="newHabitInput"placeholder="Enter a new habit...">
+                <button type="button" id="saveHabitBtn">Save</button>
+              </div>
+              <label class="habit-item">
+                <input type="checkbox"><i class="fa-solid fa-code habit-icon"></i>
+                <span>Learn a new skill</span>
+                <i class="fa-regular fa-trash-can delete-icon"></i>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox"><i class="fa-solid fa-bowl-food habit-icon"></i>
+                <span>No junk food today</span>
+                <i class="fa-regular fa-trash-can delete-icon"></i>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox"><i class="fa-solid fa-spa habit-icon"></i>
+                <span>Meditate for 5 minutes</span>
+                <i class="fa-regular fa-trash-can delete-icon"></i>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox"><i class="fa-solid fa-droplet habit-icon"></i>
+                <span>Drink enough water</span>
+                <i class="fa-regular fa-trash-can delete-icon"></i>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox"><i class="fa-solid fa-person-walking habit-icon"></i>
+                <span>10,000 steps challenge</span>
+                <i class="fa-regular fa-trash-can delete-icon"></i>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox"><i class="fa-solid fa-bed habit-icon"></i>
+                <span>Digital detox before bed</span>
+                <i class="fa-regular fa-trash-can delete-icon"></i>
+              </label>
+            </div>
+         </div>
+         <section class="garden-card reveal-up">
+           <div class="garden-heading">
+             <div class="garden-title">
+               <i class="fa-solid fa-seedling"></i>
+                <div>
+                  <h2>Your Garden</h2>
+                  <p>Complete tasks, achieve goals and watch your garden grow.</p>
+                </div>
+             </div>
+             <button type="button" class="garden-btn">View full garden
+               <i class="fa-solid fa-arrow-right"></i>
+             </button>
+           </div>
+           <div class="garden-img"></div>
+           <div class="garden-stages">
+             <div class="garden-stage">
+               <span class="stage-icon">🌰</span>
+               <h3>Seed</h3>
+               <p>(1 task)</p>
+             </div>
+             <div class="garden-stage">
+               <span class="stage-icon">🌱</span>
+               <h3>Sprout</h3>
+               <p>(3 tasks)</p>
+             </div>
+             <div class="garden-stage">
+               <span class="stage-icon">🪴</span>
+               <h3>Plant</h3>
+               <p>(5 tasks)</p>
+             </div>
+             <div class="garden-stage">
+               <span class="stage-icon">🌷</span>
+               <h3>Flower</h3>
+               <p>(10 tasks)</p>
+             </div>
+             <div class="garden-stage">
+               <span class="stage-icon">🌳</span>
+               <h3>Tree</h3>
+               <p>(15 tasks)</p>
+             </div>
+           </div>
+         </section>
+         <section class="goals-stats">
+           <div class="goals-card reveal-left">
+             <div class="goals-heading">
+               <h2><i class="fa-solid fa-bullseye"></i>Your Goals</h2>
+               <a href="#" class="view-goals">
+                  View All <i class="fa-solid fa-arrow-right"></i>
+                </a>
+             </div> 
+             <div class="goals-list" id="goalsList">
+             </div>
+            </div>
+            <div class="stats-card reveal-right">
+              <div class="stats-heading">
+                <h2><i class="fa-solid fa-chart-simple"></i>Quick Stats</h2>
+                <select class="stats-period" aria-label="stats-period">
+                  <option>This Week</option>
+                  <option>This Month</option>
+                  <option>This Year</option>
+                </select>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-item stat-green reveal-up">
+                  <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                  </div>
+                  <div>
+                    <h3 id="statsTasks">12</h3>
+                    <p>Tasks Completed</p>
+                  </div>
+                </div>
+                <div class="stat-item stat-purple reveal-up">
+                  <div class="stat-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                  </div>
+                  <div class="reveal-up">
+                    <h3 id="statsGoals">4</h3>
+                    <p>Goals Progress</p>
+                  </div>
+                </div>
+                <div class="stat-item stat-blue reveal-up">
+                  <div class="stat-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                  </div>
+                  <div>
+                    <h3 id="statsHabits">8</h3>
+                    <p>Habits Completed</p>
+                  </div>
+                </div>
+                <div class="stat-item stat-pink">
+                  <div class="stat-icon">
+                    <i class="fa-solid fa-heart"></i>
+                  </div>
+                  <div>
+                    <h3 id="statsMoods">3</h3>
+                    <p>Mood Entries</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+         </section>
+        </section>
+        <aside class="right-panel">
+        <section class="panel-card mood-card reveal-right">
+        <div class="panel-heading">
+          <h2><i class="fa-solid fa-seedling"></i>Mood Journal</h2>
+        </div>
+        <p class="mood-description">How are you feeling today?</p>
+        <div class="mood-options">
+          <button type="button" class="mood-option selected" data-mood="Happy">
+            <span>😊</span>
+            <small>Happy</small>
+          </button>
+          <button type="button" class="mood-option" data-mood="Low">
+            <span>😔</span>
+            <small>Low</small>
+          </button>
+          <button type="button" class="mood-option" data-mood="Angry">
+            <span>😡</span>
+            <small>Angry</small>
+          </button>
+          <button type="button" class="mood-option" data-mood="Okay">
+            <span>😑</span>
+            <small>Okay</small>
+          </button>
+          <button type="button" class="mood-option" data-mood="Calm">
+            <span>😌</span>
+            <small>Calm</small>
+          </button>
+        </div>
+        <textarea class="mood-note" placeholder="Add a note (optional)..."
+          rows="2"
+          aria-label="Optional mood note">
+        </textarea>
+        <button type="button" class="save-mood-btn">Save</button>
+        </section>
+        <section class="panel-card achievement-card reveal-right">
+        <div class="panel-heading">
+          <h2><i class="fa-solid fa-trophy"></i>Achievements</h2>
+          <button type="button" class="view-achievements-btn">
+            View all<i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="achievements-grid">
+          <div class="achievement-item achievement-peach reveal-up">
+            <div class="achievement-badge">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h3>First Bloom</h3>
+            <p>Complete your first task</p>
+          </div>
+          <div class="achievement-item achievement-green reveal-up">
+            <div class="achievement-badge">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3>Habit Builder</h3>
+            <p>Track your habits for 5 days</p>
+          </div>
+          <div class="achievement-item achievement-yellow reveal-up">
+            <div class="achievement-badge">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3>Goal Getter</h3>
+            <p>Complete a goal</p>
+          </div>
+          <div class="achievement-item achievement-pink reveal-up">
+            <div class="achievement-badge">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <h3>Bloom Master</h3>
+            <p>Reach a big milestone</p>
+          </div>
+        </div>
+        </section>
+        <section class="panel-card weekly-card reveal-right">
+        <div class="panel-heading">
+          <h2>
+            <i class="fa-regular fa-calendar-days"></i>Weekly Overview
+          </h2>
+          <select class="weekly-period" aria-label="Overview period">
+            <option>This Week</option>
+            <option>Last Week</option>
+          </select>
+        </div>
+        <div class="weekly-content">
+          <div class="weekly-chart">
+            <div class="chart-bars">
+              <div class="chart-column">
+                <div class="chart-bar bar-mon" style="height: 45%;"></div>
+                <small>Mon</small>
+              </div>
+              <div class="chart-column">
+                <div class="chart-bar bar-tue" style="height: 75%;"></div>
+                <small>Tue</small>
+              </div>
+              <div class="chart-column">
+                <div class="chart-bar bar-wed" style="height: 55%;"></div>
+                <small>Wed</small>
+              </div>
+              <div class="chart-column">
+                <div class="chart-bar bar-thu" style="height: 35%;"></div>
+                <small>Thu</small>
+              </div>
+              <div class="chart-column">
+                <div class="chart-bar bar-fri" style="height: 65%;"></div>
+                <small>Fri</small>
+              </div>
+              <div class="chart-column">
+                <div class="chart-bar bar-sat" style="height: 80%;"></div>
+                <small>Sat</small>
+              </div>
+              <div class="chart-column">
+                <div class="chart-bar bar-sun" style="height: 90%;"></div>
+                <small>Sun</small>
+              </div>
+            </div>
+          </div>
+          <div class="weekly-summary">
+            <div class="weekly-stat">
+              <i class="fa-solid fa-circle-check weekly-task-icon"></i>
+              <span>Tasks</span>
+              <strong>12/16</strong>
+            </div>
+            <div class="weekly-stat">
+              <i class="fa-solid fa-bullseye weekly-goal-icon"></i>
+              <span>Goals</span>
+              <strong>3/5</strong>
+            </div>
+            <div class="weekly-stat">
+              <i class="fa-solid fa-leaf weekly-habit-icon"></i>
+              <span>Habits</span>
+              <strong>4/5</strong>
+            </div>
+            <div class="weekly-stat">
+              <i class="fa-solid fa-heart weekly-mood-icon"></i>
+              <span>Mood</span>
+              <strong>6/7</strong>
+            </div>
+          </div>
+        </div>
+        </section>
+        <section class="growth-tip-card reveal-right">
+          <div class="growth-tip-icon">
+           <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div class="growth-tip-content">
+            <h2>A Little Reminder</h2>
+            <p>You don't have to do everything today. One small step is still progress.</p>
+          </div>
+          <i class="fa-solid fa-leaf growth-decoration"></i>
+        </section>
+        <section class="motivation-card reveal-right">
+        <p>A better you<br>creates a brighter<br>tomorrow</p>
+        <i class="fa-solid fa-heart"></i>
+        </section>
+        </aside>
+        </div>
+        <div id="settingsPage" class="settings-page hidden">
+          <h1 style="font-family: var(--heading-font); color: var(--text-color); margin-bottom: 20px;">Account Settings</h1>
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h2><i class="fa-regular fa-user"></i> Profile Information</h2>
+              <div class="setting-item">
+                <label>Name</label>
+                <input type="text" id="settingName" readonly>
+              </div>
+              <div class="setting-item">
+                <label>Email</label>
+                <input type="email" id="settingEmail" readonly>
+              </div>
+            </div>
+            <div class="settings-card">
+              <h2><i class="fa-solid fa-database"></i> Data Management</h2>
+              <p>Clear all your local progress (Tasks, Habits, Goals, Moods). This action cannot be undone.</p>
+              <button id="clearDataBtn" class="danger-btn">Clear All Data</button>
+            </div>
+          </div>
+        </div>
+        <div id="reportsPage" class="reports-page hidden">
+          <div class="reports-header">
+            <div>
+              <h1>Reports & Analytics</h1>
+              <p>Track your growth and see how far you have come.</p>
+            </div>
+          </div>
+          <div class="report-form-card reveal-up">
+            <div class="report-heading">
+              <h2><i class="fa-solid fa-file-circle-plus"></i>Generate Your Report</h2>
+              <p>Fill in the details below to create your report.</p>
+            </div>
+            <form id="reportForm">
+              <div class="report-fields">
+                <div class="form-group full-width">
+                <label for="reportTitle">Report Title</label>
+                <input type="text" id="reportTitle" placeholder="Enter report title" required>
+              </div>
+              <div class="form-group full-width">
+                <label>Select Categories</label>
+                <div class="category-checkboxes">
+                  <label><input type="checkbox" name="reportCategory" value="tasks"> Tasks</label>
+                  <label><input type="checkbox" name="reportCategory" value="habits"> Habits</label>
+                  <label><input type="checkbox" name="reportCategory" value="goals"> Goals</label>
+                </div>
+                <div id="dynamicItemsDisplay" class="dynamic-items"></div>
+              </div>
+              <div class="form-group">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate" required>
+              </div>
+              <div class="form-group">
+                <label for="endDate">End Date</label>
+                <input type="date" id="endDate" required>
+              </div>
+              <div class="form-group full-width chart-type-group">
+                <label>Select Chart Type</label>
+                <div class="chart-options">
+                  <label><input type="radio" name="chartType" value="bar" checked>Bar Chart</label>
+                  <label><input type="radio" name="chartType" value="line">Line Chart</label>
+                  <label><input type="radio" name="chartType" value="pie">Pie Chart</label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label for="reportDescription">Description</label>
+                <textarea id="reportDescription" placeholder="Write a short description..." rows="3"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="generate-report-btn"><i class="fa-solid fa-chart-column"></i> Generate Report</button>
+          </form>
+          </div>
+          <div class="report-chart-card reveal-up">
+            <div class="report-chart-heading">
+              <h2><i class="fa-solid fa-chart-pie"></i>Generated Report</h2>
+            </div>
+            <div id="reportDetails" class="report-details hidden">
+              <h3 id="generatedReportTitle"></h3>
+              <p id="generatedReportDescription"></p>
+            </div>
+            <div class="report-chart-container">
+              <canvas id="reportChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      <a href="#dashboard" class="nav-link active">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="#goals" class="nav-link">
+        <i class="fa-solid fa-bullseye"></i>
+        <span>Goals</span>
+      </a>
+      <a href="#reports" class="nav-link">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>Reports</span>
+      </a>
+      <a href="#moodjournal" class="nav-link">
+        <i class="fa-regular fa-face-smile"></i>
+        <span>Mood</span>
+      </a>
+      <a href="#settings" class="nav-link">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </body>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</html>  
