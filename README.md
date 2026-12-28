@@ -30,4 +30,4 @@ This project was developed to practice JavaScript fundamentals, DOM manipulation
 
 GitHub: https://github.com/SalehaKhalid
 
-LinkedIn: https://www.linkedin.com/in/saleha-khalid-b7a837326
+LinkedIn:https://lnkd.in/p/dMHThjqT
